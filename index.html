@@ -210,8 +210,8 @@ background:radial-gradient(90% 45% at 90% 0%,#3a2a18 0%,transparent 60%),linear-
 
 <div class="wrap">
  <section class="sec feat" id="destaque">
-  <div class="featMedia"><div class="big clipRv"><img src="img/atrio.webp" alt="Átrio alto com escultura e vista para a água" loading="lazy"></div>
-  <div class="small rv"><img src="img/galeria.webp" alt="Galeria de arte com luz de cima" loading="lazy"></div>
+  <div class="featMedia"><div class="big clipRv"><img src="img/atrio.webp" alt="Átrio alto com escultura e vista para a água" loading="eager"></div>
+  <div class="small rv"><img src="img/galeria.webp" alt="Galeria de arte com luz de cima" loading="eager"></div>
   </div><div class="featTxt rv"><p class="kick">Projecto em destaque — Costa do Sol, Maputo</p>
   <h2>Casa da Margem</h2>
   <p>Uma casa discreta entre as árvores e a água. O desenho junta arte, luz e paisagem num lugar calmo para viver, sem competir com o terreno.</p>
@@ -219,12 +219,12 @@ background:radial-gradient(90% 45% at 90% 0%,#3a2a18 0%,transparent 60%),linear-
   <div class="meta"><b>Arquiteta responsável</b>Nádia Tembe</div></div>
 
   <div class="duo">
-   <div class="rv"><div class="ph a clipRv"><img src="img/jardim.webp" alt="Jardim e bordo vermelho junto à casa" loading="lazy"></div></div>
+   <div class="rv"><div class="ph a clipRv"><img src="img/jardim.webp" alt="Jardim e bordo vermelho junto à casa" loading="eager"></div></div>
    <div class="rv"><h3>Luz controlada, sombra fresca</h3>
    <p>A luz natural é equilibrada ao longo do dia e as obras ficam protegidas do sol direto. Os beirais largos fazem sombra e mantêm a casa fresca, como nas casas tradicionais da costa.</p></div>
    <div class="rv"><h3>O caminho da pedra</h3>
    <p>Calcário português e cedro tingido suavizam a estrutura de betão e aço. Cada divisão tem vista para a água; a casa pousa leve entre as árvores.</p></div>
-   <div class="rv"><div class="ph b clipRv"><img src="img/exterior.webp" alt="Caminho de pedra e escultura no jardim" loading="lazy"></div></div>
+   <div class="rv"><div class="ph b clipRv"><img src="img/exterior.webp" alt="Caminho de pedra e escultura no jardim" loading="eager"></div></div>
   </div>
  </section>
 </div>
@@ -258,7 +258,7 @@ background:radial-gradient(90% 45% at 90% 0%,#3a2a18 0%,transparent 60%),linear-
  </div></section>
 
  <section class="sec about" id="sobre">
-  <div class="ph clipRv"><img src="img/arquiteta.jpg" alt="Nádia Tembe, arquiteta responsável" loading="lazy"></div>
+  <div class="ph clipRv"><img src="img/arquiteta.jpg" alt="Nádia Tembe, arquiteta responsável" loading="eager"></div>
   <div class="rv"><p class="kick">Sobre</p><h2>Um atelier pequeno,<br>desenho atento</h2>
   <p>A MARGEM é um atelier de arquitetura em Maputo. Desenhamos casas, interiores e espaços de trabalho com materiais honestos, luz natural e respeito pelo lugar.</p>
   <p>Cada projecto é acompanhado pela arquiteta responsável, do primeiro esboço à entrega da obra.</p>
@@ -301,10 +301,10 @@ const services=[
  {id:'interiores',name:'Design de interiores',desc:'Materiais, mobiliário e iluminação desenhados para cada divisão.',price:35000,unit:'desde'},
  {id:'fiscalizacao',name:'Fiscalização de obra',desc:'Visitas semanais, relatórios e controlo de qualidade até à entrega.',price:25000,unit:'por mês'}];
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT';
-$('projGrid').innerHTML=projects.map((p,i)=>`<article class="proj p${i+1} rv" onclick="openProject('${p.id}')"><div class="ph"><span class="num">0${i+1}</span><img src="${p.img}" alt="${p.name}" loading="lazy"></div><h3>${p.name}<em>${p.loc}</em></h3><p>${p.desc}</p></article>`).join('');
+$('projGrid').innerHTML=projects.map((p,i)=>`<article class="proj p${i+1} rv" onclick="openProject('${p.id}')"><div class="ph"><span class="num">0${i+1}</span><img src="${p.img}" alt="${p.name}" loading="eager"></div><h3>${p.name}<em>${p.loc}</em></h3><p>${p.desc}</p></article>`).join('');
 $('svcList').innerHTML=services.map((s,i)=>`<div class="svc rv"><span class="n">0${i+1}</span><h3>${s.name}</h3><p>${s.desc}</p><div class="foot"><div class="price">${fmt(s.price)}<small>${s.unit}</small></div><button class="btn" onclick="startOrder('${s.id}')">Pedir<span class="arr">→</span></button></div></div>`).join('');
 const stripImgs=['img/hero.webp','img/prado.webp','img/praia.webp','img/galeria.webp','img/templo.webp','img/exterior.webp','img/prado3.webp','img/praia4.webp'];
-$('stripTrack').innerHTML=[...stripImgs,...stripImgs].map(s=>`<figure><img src="${s}" alt="" loading="lazy"></figure>`).join('');
+$('stripTrack').innerHTML=[...stripImgs,...stripImgs].map(s=>`<figure><img src="${s}" alt="" loading="eager"></figure>`).join('');
 
 let user=JSON.parse(localStorage.getItem('margem_user')||'null'),pending=null;
 function refreshAcc(){$('accLink').textContent=user?('Olá, '+user.name.split(' ')[0]):'Entrar'}
